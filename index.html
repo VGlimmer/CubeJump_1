@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="manifest" href="manifest.json">
+  
+  <title>Gochizos Strike</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Ceviche+One&display=swap" rel="stylesheet">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- Librería Phaser -->
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.js"></script>
+
+  <link rel="apple-touch-icon" href="Icono.jpg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mi Juego">
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.js"></script>
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      overflow: hidden; /* evita scroll */
+    }
+    canvas {
+      display: block;
+      max-width:100%;
+      height:auto;
+    }
+  </style>
+
+</head>
+<body>
+    <script src="js/carga.js"></script>
+    <script src="js/inicio.js"></script>
+    <script src="js/juego.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+<!-- Agregamos el service worker -->
+<script> 
+if ("serviceWorker" in navigator) {
+  if ("serviceWorker" in navigator) {
+     window.addEventListener("load", () => {
+       navigator.serviceWorker.register("sw.js")
+         .then((registration) => console.log("Service Worker registrado", registration))
+         .catch((error) => console.log("Error al registrar el Service Worker:", error));
+     });
+    }
+  }
+</script>
+
+  
+</body>
+</html>
+
